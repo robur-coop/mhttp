@@ -446,8 +446,9 @@ let connect ?port ?tls_config ~happy_eyeballs:he host =
   | Ok ((ipaddr, port), file_descr), None ->
       (* NOTE(dinosaure): if we look into [utcp], [rcvq] is capped at
          [rcvbufsize], which is equal to [66976]. The safest limit is [0x20000]
-         ([to_power_of_two 66976]. *)
-      let limit = Some 0x20000 in
+         ([to_power_of_two 66976]. NOTE(dinosaure): since [mnet.0.0.10],
+         [rcvbuf = 256 Kio], so we must also increase the limit. *)
+      let limit = Some 0x80000 in
       let file_descr = Mnet.TCP.unsafe_to_bufferize ~limit 0x800 file_descr in
       Ok (`Tcp file_descr, ipaddr, port, None)
   | Ok ((ipaddr, port), file_descr), Some tls_config ->
