@@ -421,7 +421,7 @@ let default_error_handler version ?request:_ err respond =
       in
       H2.Body.Writer.flush body fn
 
-let limit = Some 0x20000
+let limit = Some 0x80000
 (* NOTE(dinosaure): see the client part and why it's safe to have such limit. *)
 
 let clear ?(kind = Mnet.TCP.buffer ~limit 0x800) ?stop
